@@ -11,9 +11,170 @@
 ### Deskripsi Tugas
 Membuat program C "kasir_muthu.c" yang mampu melakukan operasi manajemen file dan direktori dasar, termasuk pembuatan folder, pembuatan file berekstensi .csv dan .txt, pengarsipan menggunakan format .zip, serta error handling apabila direktori yang ingin dibuat sudah eksis.
 
-### Kendala dan Penyelesaian Git
+
+### Program Code | kasir_muthu.c
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+
+void cek_error(int status) {
+    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+        printf("[ERROR] Aiyaa! Proses gagal, file atau folder tidak ditemukan.\n");
+        exit(EXIT_FAILURE);
+    }
+}
+
+int main() {
+    pid_t pid;
+    int status;
+
+    pid = fork();
+    if (pid < 0) exit(EXIT_FAILURE);
+    if (pid == 0) {
+        execlp("mkdir", "mkdir", "brankas_kedai", NULL);
+        exit(EXIT_FAILURE);
+    } else {
+        waitpid(pid, &status, 0);
+        cek_error(status);
+    }
+
+    pid = fork();
+    if (pid < 0) exit(EXIT_FAILURE);
+    if (pid == 0) {
+        
+        execlp("cp", "cp", "buku_hutang.csv", "brankas_kedai/", NULL);
+        exit(EXIT_FAILURE);
+    } else {
+        waitpid(pid, &status, 0);
+        cek_error(status);
+    }
+
+    pid = fork();
+    if (pid < 0) exit(EXIT_FAILURE);
+    if (pid == 0) {
+        execlp("bash", "bash", "-c", "grep 'Belum Lunas' brankas_kedai/buku_hutang.csv > brankas_kedai/daftar_penunggak.txt", NULL);
+        exit(EXIT_FAILURE);
+    } else {
+        waitpid(pid, &status, 0);
+        cek_error(status);
+    }
+
+    pid = fork();
+    if (pid < 0) exit(EXIT_FAILURE);
+    if (pid == 0) {
+        execlp("zip", "zip", "-r", "rahasia_muthu.zip", "brankas_kedai", NULL);
+        exit(EXIT_FAILURE);
+    } else {
+        waitpid(pid, &status, 0);
+        cek_error(status);
+    }
+    printf("[INFO] Fuhh, selamat! Buku hutang dan daftar penagihan berhasil diamankan.\n");
+
+    return 0;
+}
+```
+
+### Penjelasan Kode
+
+**kasir_muthu.c**
+
+Program bertugas mengelola dokumen laporan hutang secara otomatis menggunakan teknik fork (pembelahan proses) dan exec. Langkah pertama adalah menyiapkan library sistem dan membuat sebuah fungsi utilitas cek_error. Fungsi ini bertugas memantau status setiap proses; jika ada perintah yang gagal dieksekusi atau file tidak ditemukan, program akan langsung dihentikan sembari mencetak peringatan "Aiyaa!".
+
+```c
+void cek_error(int status) {
+    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+        printf("[ERROR] Aiyaa! Proses gagal, file atau folder tidak ditemukan.\n");
+        exit(EXIT_FAILURE);
+    }
+}
+```
+
+Memasuki fungsi utama, program menjalankan serangkaian instruksi secara berurutan. Pada proses fork pertama, program memanggil perintah bawaan Linux mkdir untuk membuat direktori bernama brankas_kedai. Setelah direktori selesai dibuat dan dicek keamanannya, program melakukan fork kedua untuk menyalin (cp) file buku_hutang.csv ke dalam direktori tersebut.
+
+```c
+int main() {
+    pid_t pid;
+    int status;
+
+    pid = fork();
+    if (pid < 0) exit(EXIT_FAILURE);
+    if (pid == 0) {
+        execlp("mkdir", "mkdir", "brankas_kedai", NULL);
+        exit(EXIT_FAILURE);
+    } else {
+        waitpid(pid, &status, 0);
+        cek_error(status);
+    }
+
+    pid = fork();
+    if (pid < 0) exit(EXIT_FAILURE);
+    if (pid == 0) {
+        
+        execlp("cp", "cp", "buku_hutang.csv", "brankas_kedai/", NULL);
+        exit(EXIT_FAILURE);
+    } else {
+        waitpid(pid, &status, 0);
+        cek_error(status);
+    }
+```
+
+Selanjutnya, pada proses fork ketiga, program menyaring data dari file CSV tersebut. Menggunakan bantuan terminal bash, program menjalankan utilitas grep untuk mencari baris teks yang mengandung kata 'Belum Lunas', lalu hasilnya langsung dialirkan (>) menjadi file baru bernama daftar_penunggak.txt.
+
+```c
+pid = fork();
+    if (pid < 0) exit(EXIT_FAILURE);
+    if (pid == 0) {
+        execlp("bash", "bash", "-c", "grep 'Belum Lunas' brankas_kedai/buku_hutang.csv > brankas_kedai/daftar_penunggak.txt", NULL);
+        exit(EXIT_FAILURE);
+    } else {
+        waitpid(pid, &status, 0);
+        cek_error(status);
+    }
+```
+
+Terakhir, pada proses fork keempat, program membungkus keseluruhan direktori brankas_kedai beserta isinya ke dalam sebuah arsip terkompresi menggunakan perintah zip. Jika seluruh rantai proses dari atas hingga bawah ini berhasil dijalankan tanpa memicu fungsi error, program akan mencetak pesan keberhasilan (Fuhh, selamat!) dan berhenti dengan normal.
+
+```c
+pid = fork();
+    if (pid < 0) exit(EXIT_FAILURE);
+    if (pid == 0) {
+        execlp("zip", "zip", "-r", "rahasia_muthu.zip", "brankas_kedai", NULL);
+        exit(EXIT_FAILURE);
+    } else {
+        waitpid(pid, &status, 0);
+        cek_error(status);
+    }
+    printf("[INFO] Fuhh, selamat! Buku hutang dan daftar penagihan berhasil diamankan.\n");
+
+    return 0;
+}
+```
+
+### Output
+
+- **buku_hutang.csv**
+
+<img width="1919" height="473" alt="1_buku_hutang_csv" src="https://github.com/user-attachments/assets/0be94c84-f146-47cc-9781-4a12f47c0b99" />
+
+- **./kasir_muthu | cat daftar_penunggak.txt**
+
+<img width="1919" height="561" alt="1_kasir_muthu" src="https://github.com/user-attachments/assets/3633c9da-a665-49f5-a05a-e65f9b89e702" />
+
+- **./kasir_muthu kedua kalinya**
+
+<img width="864" height="354" alt="1_kasir_muthu_kedua_kalinya" src="https://github.com/user-attachments/assets/974d6f36-85f6-4d02-907f-338ef05ba23c" />
+
+- **tree**
+
+<img width="510" height="223" alt="1_tree" src="https://github.com/user-attachments/assets/bf6b1d0d-3a4b-4d6c-8b1b-fcaed06c0e2f" />
+
+### Kendala
 Pada awalnya, terdapat kesalahan pada format repositori GitHub di mana struktur folder tidak langsung terlihat di branch main dan file hasil kompilasi "kasir_muthu" ikut terunggah.
-* **Penyelesaian:** Melakukan inisialisasi ulang Git, menggunakan git branch -M main untuk memastikan *branch* utama yang digunakan, dan memanfaatkan .gitignore untuk mencegah hasil kompilasi masuk ke dalam repositori secara tidak sengaja. 
+* **Solusi:** Melakukan inisialisasi ulang Git, menggunakan git branch -M main untuk memastikan *branch* utama yang digunakan, dan memanfaatkan .gitignore untuk mencegah hasil kompilasi masuk ke dalam repositori secara tidak sengaja.
 
 ---
 
@@ -344,6 +505,9 @@ int main() {
 
 <img width="404" height="259" alt="kill pid contract_daemon2" src="https://github.com/user-attachments/assets/f28dc2a0-1d26-47b5-be9b-85b9ece3c720" />
 
+- **tree**
+
+<img width="633" height="225" alt="2_tree" src="https://github.com/user-attachments/assets/961add47-3c99-406b-8b28-66053cad8378" />
 
 
 
@@ -531,17 +695,6 @@ int main(int argc, char *argv[]) {
 Membuat daemon interaktif yang diatur melalui argumen terminal. Langkah pertamanya adalah menyiapkan fungsi utilitas untuk mencetak format log otomatis, serta fungsi pemanggil utilitas sistem untuk melakukan enkripsi dan dekripsi Base64.
 
 ```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <sys/wait.h>
-#include <fcntl.h>
-#include <time.h>
-#include <signal.h>
-
 void write_log(const char* process_name, const char* status) {
     FILE *f = fopen("ethereal.log", "a");
     if (!f) return;
@@ -724,5 +877,10 @@ while (1) {
 - **Ethereal.log:**
 
 <img width="375" height="548" alt="ethereal_log" src="https://github.com/user-attachments/assets/b1df5356-0c8c-44d6-9999-b08e6d43d7f6" />
+
+- **tree**
+
+<img width="401" height="206" alt="tree" src="https://github.com/user-attachments/assets/172aabbe-a1eb-4525-a01c-2fe724fcb22a" />
+
 
 ---
