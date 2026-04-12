@@ -316,6 +316,34 @@ int main() {
 
 ### Output
 
+- **contract_daemon ---> contract.txt**
+
+<img width="449" height="190" alt="contract daemon_ke_contract_txt" src="https://github.com/user-attachments/assets/41a537db-e7af-4de0-8384-853a897f14c1" />
+
+- **Tes work.log**
+
+<img width="729" height="604" alt="2_test_work_log" src="https://github.com/user-attachments/assets/daf156b6-9a76-4a5b-9913-3bcecf6577f2" />
+
+- **Tes Pemulihan contract.txt**
+
+<img width="417" height="194" alt="Pemulihan contract_txt" src="https://github.com/user-attachments/assets/33b99282-1b16-41af-878d-939317d5547f" />
+
+
+- **Edit contract.txt**
+
+<img width="485" height="90" alt="2_edit_contract_txt" src="https://github.com/user-attachments/assets/429d4fe9-6bb6-417e-93c0-57748d4128b4" />
+
+
+- **Hasil Edit Contract.txt**
+
+<img width="440" height="358" alt="2_hasiledit_contract_txt" src="https://github.com/user-attachments/assets/416929d4-75b1-47ff-bb99-dc5e9c4066d5" />
+
+- **Kill PID contract_daemon**
+
+<img width="426" height="362" alt="kill pid contract_daemon" src="https://github.com/user-attachments/assets/ba2308b5-eb64-49b0-a2e5-69412a03e7ea" />
+
+<img width="404" height="259" alt="kill pid contract_daemon2" src="https://github.com/user-attachments/assets/f28dc2a0-1d26-47b5-be9b-85b9ece3c720" />
+
 
 
 
